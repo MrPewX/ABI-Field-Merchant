@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Field Merchant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <audio id="audio-player" preload="none"></audio>
+
+  <!-- Ambient Glassmorphism Background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-orb bg-orb-blue-1"></div>
+    <div class="bg-orb bg-orb-indigo"></div>
+    <div class="bg-orb bg-orb-amber-tr"></div>
+    <div class="bg-orb bg-orb-amber-bl"></div>
+    <div class="bg-orb bg-orb-amber-br"></div>
+    <svg class="bg-ribbons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ribbon-blue-top" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3b5bdb" stop-opacity="0.45" />
+          <stop offset="60%" stop-color="#1e2a5a" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#0b1022" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="ribbon-blue-right" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.22" />
+          <stop offset="50%" stop-color="#1d3270" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#0b1022" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="ribbon-gold-tr" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffd166" stop-opacity="0.95" />
+          <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#b45309" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="ribbon-gold-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.85" />
+          <stop offset="60%" stop-color="#d97706" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#78350f" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="ribbon-gold-br" x1="100%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.85" />
+          <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.5" />
+          <stop offset="100%" stop-color="#1e293b" stop-opacity="0" />
+        </linearGradient>
+        <filter id="glow-gold" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="8" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <path d="M-80,-40 C120,160 320,130 430,-30 L430,-80 L-80,-80 Z" fill="url(#ribbon-blue-top)" />
+      <path d="M880,180 C1020,40 1200,90 1480,-20 L1480,360 C1240,260 1050,310 880,180 Z" fill="url(#ribbon-blue-right)" />
+      <path d="M-60,640 C160,720 260,820 420,940 L-60,940 Z" fill="url(#ribbon-blue-top)" opacity="0.5" />
+
+      <path d="M1260,-30 C1310,60 1280,115 1370,150 C1415,168 1440,170 1475,168" fill="none" stroke="url(#ribbon-gold-tr)" stroke-width="5" filter="url(#glow-gold)" opacity="0.85" />
+      <path d="M1480,110 C1365,120 1320,210 1385,330 C1415,385 1450,420 1480,445" fill="none" stroke="url(#ribbon-gold-tr)" stroke-width="3" filter="url(#glow-gold)" opacity="0.65" />
+      <path d="M-40,760 C65,785 120,835 160,930" fill="none" stroke="url(#ribbon-gold-bl)" stroke-width="5" filter="url(#glow-gold)" opacity="0.85" />
+      <path d="M1470,830 C1380,820 1315,855 1285,930" fill="none" stroke="url(#ribbon-gold-br)" stroke-width="6" filter="url(#glow-gold)" opacity="0.75" />
+      <path d="M1475,855 C1395,845 1345,875 1315,930 L1475,930 Z" fill="url(#ribbon-gold-br)" opacity="0.4" />
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- Static Left Sidebar: Filters -->
+    <aside class="sidebar">
+      <div class="filters-panel glass-panel">
+        <div class="filters-header">
+          <h2 class="filters-title">
+            <svg class="title-icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18"></path>
+              <path d="M7 12h10"></path>
+              <path d="M10 18h4"></path>
+            </svg>
+            <span>Filters</span>
+          </h2>
+          <button id="btn-reset" class="icon-btn" type="button" title="Reset Filters" aria-label="Reset Filters">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="filters-body">
+          <div class="filter-group">
+            <label for="filter-search" class="filter-label">Search</label>
+            <div class="control-wrap">
+              <svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input id="filter-search" type="search" class="filter-input has-icon" placeholder="Search items..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-map" class="filter-label">Map / Mode</label>
+            <div class="control-wrap">
+              <svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <select id="filter-map" class="filter-select has-icon">
+                <option value="all">All Items</option>
+              </select>
+              <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Item Format / Size</span>
+            <div id="size-grid" class="size-grid" role="group" aria-label="Item Format / Size"></div>
+            <label class="checkbox-label">
+              <input id="filter-rotation" type="checkbox" class="filter-checkbox" checked />
+              <span class="checkbox-box" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </span>
+              <span>Allow Rotation</span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-cargo-type" class="filter-label">Cargo Type</label>
+            <div class="control-wrap">
+              <svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+                <path d="M15 18H9"></path>
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+                <circle cx="17" cy="18" r="2"></circle>
+                <circle cx="7" cy="18" r="2"></circle>
+              </svg>
+              <select id="filter-cargo-type" class="filter-select has-icon">
+                <option value="all">All Cargo Types</option>
+              </select>
+              <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-cargo-price" class="filter-label">Cargo Price</label>
+            <div class="control-wrap">
+              <svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="6"></circle>
+                <path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path>
+                <path d="M7 6h1v4"></path>
+                <path d="m16.71 13.88.7.71-2.82 2.82"></path>
+              </svg>
+              <select id="filter-cargo-price" class="filter-select has-icon">
+                <option value="all">All Cargo Prices</option>
+              </select>
+              <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-rarity" class="filter-label">Rarity</label>
+            <div class="control-wrap">
+              <svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"></path>
+              </svg>
+              <select id="filter-rarity" class="filter-select has-icon">
+                <option value="all">All Rarities</option>
+                <option value="1">Common (1)</option>
+                <option value="2">Uncommon (2)</option>
+                <option value="3">Rare (3)</option>
+                <option value="4">Epic (4)</option>
+                <option value="5">Legendary (5)</option>
+                <option value="6">Mythic (6)</option>
+              </select>
+              <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-category" class="filter-label">Category</label>
+            <div class="control-wrap">
+              <svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path>
+                <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              </svg>
+              <select id="filter-category" class="filter-select has-icon">
+                <option value="all">All Categories</option>
+              </select>
+              <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-sort" class="filter-label">Sort By</label>
+            <div class="control-wrap">
+              <svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 16 4 4 4-4"></path>
+                <path d="M7 20V4"></path>
+                <path d="m21 8-4-4-4 4"></path>
+                <path d="M17 4v16"></path>
+              </svg>
+              <select id="filter-sort" class="filter-select has-icon">
+                <option value="price_desc">Price: High to Low</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="rarity_desc">Rarity: High to Low</option>
+                <option value="rarity_asc">Rarity: Low to High</option>
+              </select>
+              <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Main Content: How To Use + Sounds Grid -->
+    <main class="main-content">
+      <section class="howto-section glass-panel">
+        <button id="howto-toggle" class="howto-toggle" type="button" aria-expanded="false" aria-controls="howto-panel">
+          <h2 class="howto-title">
+            <span class="howto-info-badge" aria-hidden="true">i</span>
+            <span>Cara Penggunaan</span>
+          </h2>
+          <svg id="howto-chevron" class="howto-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <div id="howto-panel" class="howto-panel" hidden>
+          <ol class="howto-list">
+            <li>Pilih ukuran item (<strong>Item Format / Size</strong>) di sidebar kiri, dan biarkan <strong>Allow Rotation</strong> tercentang jika ingin menyertakan variasi yang diputar.</li>
+            <li>Pilih <strong>Map / Mode</strong> yang sedang Anda mainkan agar daftar item sesuai dengan map tersebut.</li>
+            <li>Persempit hasil dengan memilih <strong>Cargo Type</strong>, <strong>Cargo Price</strong>, <strong>Rarity</strong>, atau <strong>Category</strong> bila diperlukan.</li>
+            <li>Dengarkan suara item di dalam game, lalu cocokkan melalui tombol <strong>Pick up</strong> / <strong>Drop</strong> di bagian <strong>Sounds</strong> dan klik kartu grup <strong>ID</strong> yang sesuai untuk membuka daftar kandidat di sebelah kanan.</li>
+            <li>Jika pilihan kandidat pada list <strong>ID</strong> tersebut banyak dan Anda ragu, Anda dapat mengecek informasi <strong>Sources</strong> harga tiap kategori cargo sebagai prediksi berdasarkan harganya dengan mengklik item pada list grup yang muncul di sebelah kanan.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="sounds-section glass-panel">
+        <div class="sounds-header">
+          <div class="sounds-title-group">
+            <h2 class="sounds-title">
+              <svg class="sounds-speaker-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" fill="currentColor"></path>
+                <path d="M16 9a5 5 0 0 1 0 6"></path>
+                <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+              </svg>
+              <span>Sounds</span>
+              <span id="sounds-count" class="sounds-count">(0)</span>
+            </h2>
+            <span id="items-total" class="items-total">0 items</span>
+          </div>
+
+          <div class="sounds-controls">
+            <div class="volume-control">
+              <svg id="volume-icon" class="volume-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path>
+                <path d="M16 9a5 5 0 0 1 0 6"></path>
+                <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+              </svg>
+              <input id="volume-slider" class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume" />
+              <span id="volume-label" class="volume-label">70%</span>
+            </div>
+
+            <button id="btn-clear-sound" class="clear-sound-btn" type="button" hidden>
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+              Clear Group
+            </button>
+          </div>
+        </div>
+
+        <div id="sounds-grid" class="sounds-grid custom-scrollbar"></div>
+        <p id="sounds-empty" class="empty-inline" hidden>No sound groups match the current filters.</p>
+      </section>
+    </main>
+
+    <!-- Right Panel: Selected Group Items List -->
+    <div id="group-backdrop" class="group-backdrop" hidden></div>
+    <aside id="group-panel" class="group-panel glass-panel" aria-label="Selected sound group items" hidden>
+      <div class="group-panel-header">
+        <div class="group-panel-heading">
+          <div class="group-panel-top">
+            <h2 id="group-panel-title" class="group-panel-title">Group —</h2>
+            <button id="btn-close-group" class="icon-btn icon-btn-sm" type="button" title="Close Panel" aria-label="Close Panel">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="group-panel-meta">
+            <span id="group-panel-count" class="group-panel-count">0 items</span>
+            <div id="group-panel-audio" class="group-panel-audio"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="group-list" class="group-list custom-scrollbar"></div>
+    </aside>
+  </div>
+
+  <!-- Item Detail Modal Popup -->
+  <div id="item-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-item-name" hidden>
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3 id="modal-item-name" class="modal-title">Item Name</h3>
+        <button id="btn-close-modal" class="icon-btn icon-btn-sm" type="button" title="Close" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
